@@ -19,8 +19,8 @@ FROM ubuntu:26.04
 LABEL org.opencontainers.image.title="XSSMaze"
 LABEL org.opencontainers.image.description="Intentionally vulnerable XSS lab used to benchmark security testing tools."
 LABEL org.opencontainers.image.authors="HAHWUL <hahwul@gmail.com>"
-LABEL org.opencontainers.image.source="https://github.com/hahwul/xssmaze"
-LABEL org.opencontainers.image.documentation="https://github.com/hahwul/xssmaze"
+LABEL org.opencontainers.image.source="https://github.com/zer0yu/xssmaze"
+LABEL org.opencontainers.image.documentation="https://github.com/zer0yu/xssmaze"
 LABEL org.opencontainers.image.licenses="MIT"
 
 ENV LC_ALL=C.UTF-8

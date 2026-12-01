@@ -18,7 +18,7 @@ class instead of regex-guessing at the served HTML.
 ## Install
 
 ```bash
-docker run -p 3000:3000 ghcr.io/hahwul/xssmaze:main
+docker run -p 3000:3000 ghcr.io/zer0yu/xssmaze:main
 ```
 
 Or from source:

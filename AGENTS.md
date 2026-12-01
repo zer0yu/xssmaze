@@ -74,7 +74,7 @@ docker build -t xssmaze .
 # NEVER CANCEL: Docker build takes 10-15 minutes. Set timeout to 30+ minutes.
 
 # Run using pre-built image
-docker run -p 3000:3000 ghcr.io/hahwul/xssmaze:main
+docker run -p 3000:3000 ghcr.io/zer0yu/xssmaze:main
 
 # Multi-arch build (single Dockerfile supports amd64 + arm64)
 docker buildx build --platform linux/amd64,linux/arm64 -t xssmaze .
@@ -177,7 +177,7 @@ category is the maze name up to its first `-` (`basic-level1` -> `basic`).
 - GitHub Actions run Crystal builds and linting automatically
 - Build workflow uses `crystal-lang/install-crystal@v1` across a Crystal version matrix
 - Lint workflow uses `crystal-ameba/github-action@master`
-- Docker images are published to `ghcr.io/hahwul/xssmaze:main`
+- Docker images are published to `ghcr.io/zer0yu/xssmaze:main`
 - Security analysis workflow uses OWASP Noir (`owasp-noir/noir@v0.24.0`) for endpoint discovery
 - SBOM generation workflow uses `hahwul/cyclonedx-cr@v1.0.0` for release artifacts
 
@@ -207,7 +207,7 @@ The application requires internet access for:
 
 If network access is restricted:
 - Build may fail with "Could not resolve host" errors
-- Use pre-built Docker images when available: `docker pull ghcr.io/hahwul/xssmaze:main`
+- Use pre-built Docker images when available: `docker pull ghcr.io/zer0yu/xssmaze:main`
 - Consider offline Crystal installation methods
 
 ### Network Troubleshooting

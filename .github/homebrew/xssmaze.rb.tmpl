@@ -5,7 +5,7 @@
 # DO NOT EDIT by hand.
 class Xssmaze < Formula
   desc "Intentionally vulnerable XSS testing lab web server (Crystal/Kemal)"
-  homepage "https://github.com/hahwul/xssmaze"
+  homepage "https://github.com/zer0yu/xssmaze"
   version "__VERSION__"
   license "MIT"
 
@@ -15,11 +15,11 @@ class Xssmaze < Formula
     depends_on "openssl@3"
 
     on_arm do
-      url "https://github.com/hahwul/xssmaze/releases/download/v__VERSION__/xssmaze-v__VERSION__-osx-arm64"
+      url "https://github.com/zer0yu/xssmaze/releases/download/v__VERSION__/xssmaze-v__VERSION__-osx-arm64"
       sha256 "__SHA_OSX_ARM64__"
     end
     on_intel do
-      url "https://github.com/hahwul/xssmaze/releases/download/v__VERSION__/xssmaze-v__VERSION__-osx-x86_64"
+      url "https://github.com/zer0yu/xssmaze/releases/download/v__VERSION__/xssmaze-v__VERSION__-osx-x86_64"
       sha256 "__SHA_OSX_X86_64__"
     end
   end
@@ -27,11 +27,11 @@ class Xssmaze < Formula
   on_linux do
     # Linux release binaries are statically linked (musl), so they are self-contained.
     on_arm do
-      url "https://github.com/hahwul/xssmaze/releases/download/v__VERSION__/xssmaze-v__VERSION__-linux-arm64"
+      url "https://github.com/zer0yu/xssmaze/releases/download/v__VERSION__/xssmaze-v__VERSION__-linux-arm64"
       sha256 "__SHA_LINUX_ARM64__"
     end
     on_intel do
-      url "https://github.com/hahwul/xssmaze/releases/download/v__VERSION__/xssmaze-v__VERSION__-linux-x86_64"
+      url "https://github.com/zer0yu/xssmaze/releases/download/v__VERSION__/xssmaze-v__VERSION__-linux-x86_64"
       sha256 "__SHA_LINUX_X86_64__"
     end
   end

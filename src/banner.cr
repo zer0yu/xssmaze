@@ -5,7 +5,7 @@ require "./ui"
 # the spacing stay consistent.
 module Xssmaze::Banner
   TAGLINE  = "Cross-site scripting proving ground"
-  HOMEPAGE = "https://github.com/hahwul/xssmaze"
+  HOMEPAGE = "https://github.com/zer0yu/xssmaze"
 
   CATALOG_ROUTES = %w[/map/json /map/text /map/markdown /map/openapi]
   PROBE_ROUTES   = %w[/health /stats /version /random]

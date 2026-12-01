@@ -54,7 +54,7 @@ jobs:
         run: |
           # Linux binaries are static musl; macOS binaries link only openssl@3.
           for asset in osx-arm64 osx-x86_64 linux-arm64 linux-x86_64; do
-            gh release download "v$V" --repo hahwul/xssmaze \
+            gh release download "v$V" --repo zer0yu/xssmaze \
               --pattern "xssmaze-v$V-$asset" --output "xssmaze-v$V-$asset"
           done
           {
