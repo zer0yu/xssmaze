@@ -1,0 +1,11 @@
+mermaid 11.9.0 dist/mermaid.min.js
+source: https://cdn.jsdelivr.net/npm/mermaid@11.9.0/dist/mermaid.min.js
+sha256: 0b3ed4374117363815daefdadfcc20ff704d7dd4513b55ed803abddcbd86a898
+role: vulnerable positive fixture for CVE-2025-54881 / GHSA-7rqq-prvp-x9jh
+
+mermaid 11.10.0 dist/mermaid.min.js
+source: https://cdn.jsdelivr.net/npm/mermaid@11.10.0/dist/mermaid.min.js
+sha256: 0755e39315802b1f9644afbc95ef1eccd4015a47399deae280bf1c1fd33835c2
+role: patched negative control for CVE-2025-54881 / GHSA-7rqq-prvp-x9jh
+
+license: MIT; see mermaid-LICENSE.txt
