@@ -4,7 +4,7 @@ Per-category exploit notes for every endpoint in the lab. The lab itself runs
 `./bin/xssmaze` (default `http://127.0.0.1:3000`); each entry below shows a
 working payload for one or more maze levels.
 
-**Total**: see live `/version` and `/stats`; this index is not the count authority.
+**Totals** (measured on 2026-12-17 from live `/version` `0.4.0`, `/stats`, `/map/json`, and `/solutions.json`): **186 catalog categories, 1,090 endpoints, and 1,090 solution entries — 1,052 exploitable endpoints and 38 non-XSS controls**. This directory contains **188 solution Markdown files** excluding this README; solution file stems, catalog type tokens, and URL prefixes are related but not identical namespaces.
 
 ## How to read an entry
 
@@ -52,6 +52,7 @@ working payload for one or more maze levels.
 |----------|-------------|
 | [advanced](advanced.md) | Advanced XSS sinks: WAF keyword strip, MutationObserver, Service Worker message, Web Components, Trusted Types stub, and Proxy innerHTML. |
 | [api-response](api-response.md) | Non-HTML response shapes (JSON/XML/CSV/JSONP) served with text/html so the body is parsed as HTML. |
+| [apidom](apidom.md) | Client-side API-response DOM chains: companion JSON/plain API echoes are inserted into HTML sinks; the API response alone is not XSS. |
 | [ariaattr](ariaattr.md) | Reflection inside double-quoted ARIA attributes; break out of the attribute then add an event handler. |
 | [attr-event](attr-event.md) | Reflections inside single-quoted JS strings within inline event handlers; close the string and inject JS. |
 | [attrctx](attrctx.md) | Reflections inside HTML attribute values across input/href/src/style/iframe contexts. |
@@ -66,10 +67,13 @@ working payload for one or more maze levels.
 | [channel](channel.md) | Seed parameter relayed through web channels (BroadcastChannel, MessageChannel, Worker) into innerHTML / insertAdjacentHTML / createContextualFragment / srcdoc. |
 | [charlimit](charlimit.md) | Single-character stripping filters; choose a payload that doesn't need the stripped char. |
 | [clipboard](clipboard.md) | Clipboard-mediated sinks: the seed is JSON-escaped into a JS prefix string, then concatenated with clipboard content and written via innerHTML. Triggering requires the user paste/copy interaction described per level. |
+| [clientstate](clientstate.md) | DOM sources persisted in localStorage, sessionStorage, cookies, or history.state and read back into HTML sinks. |
 | [cmspattern](cmspattern.md) | Raw reflections mimicking CMS templates (WordPress / Drupal / Joomla / Ghost / Medium). |
+| [codeexec](codeexec.md) | Dynamic code/module execution sinks: `import()`, `script.text`, config-driven event binding, and external script loaders. |
 | [commentinj](commentinj.md) | Reflections inside HTML / JS comments — close the comment then inject. |
 | [complexpage](complexpage.md) | Full-page templates with reflection nested in body / sidebar / titles / styled paragraphs / tables. |
 | [condreflect](condreflect.md) | Conditional reflection — payload must satisfy the gate (length, contains digit, doesn't start with <, etc.). |
+| [cookiectx](cookiectx.md) | Named cookie values reflected into unquoted attributes, JavaScript, and HTML contexts using cookie-safe breakout bytes. |
 | [csp](csp.md) | CSP-protected reflections with various policy weaknesses (unsafe-inline, nonce reuse, unsafe-eval, data: child, meta-tag). |
 | [cspbypass](cspbypass.md) | Reflections under various CSP configurations that fail to actually prevent execution. |
 | [css](css.md) | CSS sinks that can pivot to script execution (legacy expression(), @import, url(), content, attr). |
@@ -83,7 +87,9 @@ working payload for one or more maze levels.
 | [dataurl](dataurl.md) | Reflections into data:text/html sinks via href / src / data attributes. |
 | [dblenc](dblenc.md) | Server decodes (URL twice / HTML entities / base64 / URL once) before reflection. |
 | [decode](decode.md) | Server decodes the query (base64 / URL / double) before reflection. |
+| [diagramrender](diagramrender.md) | Mermaid/KaTeX diagram-label injection through the dimension-measurement sink, paired with an upstream-fixed control. |
 | [dialog](dialog.md) | Reflections inside `<dialog>` element bodies, attributes, and JS sinks. |
+| [docrender](docrender.md) | Multipart document-conversion previews where decoded workbook sheet names reach navigation HTML raw in the positive case and escaped in the control. |
 | [document_state_error](document_state_error.md) | XWiki-inspired duplicate-document state precondition: query input round-trips through a save POST and executes when the later duplicate-error render interpolates the stored reference raw. |
 | [dom](dom.md) | Client-side DOM sinks driven by URL, hash, query, name, referrer, postMessage. |
 | [domctx](domctx.md) | Server reflections that land in JS strings, JSON, eval, or div bodies (DOM contexts). |
@@ -102,6 +108,8 @@ working payload for one or more maze levels.
 | [errhandling](errhandling.md) | Raw reflections in error/exception/validation/rate-limit views. |
 | [errpage](errpage.md) | Raw reflection of the query parameter into HTML error/debug pages across different host elements. |
 | [eventhandler](eventhandler.md) | Reflection injected directly into a `<div>` tag's attribute area (`<div QUERY>`), with `<` and `>` stripped and progressively stronger event-handler denylists. |
+| [filedom](filedom.md) | Browser-local `File.name` sinks from file-selection workflows into `innerHTML`, paired with a `textContent` control. |
+| [filevault](filevault.md) | Stored file-upload and rename artifacts whose served content types or rendered filenames execute in victim navigation or listing views. |
 | [filterchain](filterchain.md) | Multiple stacked filters (tag blacklist, event-handler regex, protocol strip, lowercase, quote strip, etc.) — each level needs a payload that bypasses the actual combined filter. |
 | [formaction](formaction.md) | Reflection in `formaction` / `action` URL attributes — `javascript:` URI works in form submission context. |
 | [formelement](formelement.md) | Reflection inside various form-element attributes (`placeholder`, `title`, `name`, `value`, `for`) — break out of the double-quoted attribute and inject. |
@@ -123,6 +131,7 @@ working payload for one or more maze levels.
 | [inlinestyle](inlinestyle.md) | Reflection inside an inline `style="..."` attribute — break out of the double-quoted attribute and add an event handler. |
 | [inputtransform](inputtransform.md) | Reflection after a server-side transform (prefix, tag wrap, split, reverse, lowercase). Pick a payload that survives. |
 | [jf](jf.md) | Reflection inside `<script>` with all `[a-zA-Z]` stripped — must construct an exploit using only digits and symbols. |
+| [jquery](jquery.md) | Dangerous jQuery DOM construction and parsing sinks fed from hash, query, or reflected sources. |
 | [jsctx](jsctx.md) | Reflection inside `<script>` blocks across various JS contexts (string, object key, array, function arg, regex, comment). |
 | [jsescape](jsescape.md) | JS string contexts where the matching quote/backslash is escaped but `</script>` is never blocked — close the script tag. |
 | [json](json.md) | JSON-context reflections: JSONP callbacks, embedded JSON in script blocks, and DOM sinks. |
@@ -130,6 +139,7 @@ working payload for one or more maze levels.
 | [latereflect](latereflect.md) | Reflections placed deep on the page after large padding blocks; payload itself is unfiltered. |
 | [linkcontext](linkcontext.md) | Reflections inside link-style URL/href attributes; many allow `javascript:` directly. |
 | [listiteration](listiteration.md) | Input split on a delimiter and each chunk rendered into HTML — inject in a single chunk. |
+| [logviewer](logviewer.md) | Stored User-Agent log-viewer rendering: raw HTML in the positive case and HTML-escaped inert text in the control. |
 | [manifest](manifest.md) | Page fetches its own manifest.json and innerHTMLs a field; client-side sink. |
 | [markdown](markdown.md) | Markdown renderer bugs: missing scheme checks, raw HTML pass-through, unescaped attribute fields. |
 | [mathml](mathml.md) | MathML parser quirks that allow HTML execution inside math contexts. |
