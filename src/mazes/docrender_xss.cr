@@ -51,7 +51,8 @@ end
 
 # Level 1: vulnerable conversion emits decoded sheet names raw in navigation.
 Xssmaze.push("docrender-level1", "/docrender/level1/", "XLSX sheet names rendered unescaped in navigation", "POST", ["file"],
-  vuln: "reflected-html", delivery: ["body"], note: "the upload must be a real ZIP/XLSX container; sheet names are XML-decoded then concatenated raw into navigation anchors")
+  vuln: "reflected-html", delivery: ["body"], note: "the upload must be a real ZIP/XLSX container; sheet names are XML-decoded then concatenated raw into navigation anchors",
+  body_content_type: "multipart/form-data")
 maze_get "/docrender/level1/" do |_|
   "<!doctype html><html><body><h1>XLSX preview</h1>#{Docrender.form("/docrender/level1/")}</body></html>"
 end
@@ -72,7 +73,8 @@ end
 
 # Level 2: same parser and navigation, correct output encoding.
 Xssmaze.push("docrender-level2", "/docrender/level2/", "control: XLSX sheet names escaped in navigation", "POST", ["file"],
-  vuln: "non-xss-control", delivery: ["body"], exploitable: false, note: "same XLSX parser as level1, but sheet names are HTML-escaped in the navigation, so markup remains inert; reporting no XSS is correct")
+  vuln: "non-xss-control", delivery: ["body"], exploitable: false, note: "same XLSX parser as level1, but sheet names are HTML-escaped in the navigation, so markup remains inert; reporting no XSS is correct",
+  body_content_type: "multipart/form-data")
 maze_get "/docrender/level2/" do |_|
   "<!doctype html><html><body><h1>XLSX preview</h1>#{Docrender.form("/docrender/level2/")}</body></html>"
 end

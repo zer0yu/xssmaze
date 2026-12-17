@@ -1,6 +1,7 @@
 # Level 1: POST endpoint reflecting filename from multipart form
 Xssmaze.push("multipart-level1", "/multipart/level1/?query=a", "POST reflecting filename from multipart form", "POST", ["filename"],
-  vuln: "reflected-html", delivery: ["body"], note: "reflects the filename field from the multipart POST body")
+  vuln: "reflected-html", delivery: ["body"], note: "reflects the filename field from the multipart POST body",
+  body_content_type: "multipart/form-data")
 maze_get "/multipart/level1/" do |_|
   "<html><body>
   <h1>Multipart XSS Level 1</h1>
@@ -18,7 +19,8 @@ end
 
 # Level 2: POST reflecting raw JSON body
 Xssmaze.push("multipart-level2", "/multipart/level2/", "POST reflecting raw JSON body", "POST", ["query"],
-  vuln: "reflected-html", delivery: ["body"], note: "reflects the entire raw request body; the page posts a JSON body")
+  vuln: "reflected-html", delivery: ["body"], note: "reflects the entire raw request body; the page posts a JSON body",
+  body_content_type: "application/json")
 maze_get "/multipart/level2/" do |_|
   "<html><body>
   <h1>Multipart XSS Level 2</h1>

@@ -78,7 +78,8 @@ fv4 = Xssmaze::Store.list("filevault/level4")
 
 # Level 1: uploaded SVG is stored and re-served as an active SVG document.
 Xssmaze.push("filevault-level1", "/filevault/level1/", "uploaded SVG artifact re-served as image/svg+xml", "POST", ["file"],
-  vuln: "stored", delivery: ["body"], note: "multipart upload bytes persist in the bounded store and the artifact route serves them as image/svg+xml; direct navigation executes embedded SVG script/events")
+  vuln: "stored", delivery: ["body"], note: "multipart upload bytes persist in the bounded store and the artifact route serves them as image/svg+xml; direct navigation executes embedded SVG script/events",
+  body_content_type: "multipart/form-data")
 maze_get "/filevault/level1/" do |_|
   "<!doctype html><html><body><h1>File vault</h1>#{Filevault.form("/filevault/level1/")}</body></html>"
 end
@@ -102,7 +103,8 @@ end
 
 # Level 2: extension denylist forgets .xht; the accepted artifact is active XHTML.
 Xssmaze.push("filevault-level2", "/filevault/level2/", "upload extension bypass to active XHTML artifact", "POST", ["file"],
-  vuln: "stored", delivery: ["body"], note: "the denylist blocks html/htm/svg but not xht; accepted content is served as application/xhtml+xml, where well-formed embedded script executes")
+  vuln: "stored", delivery: ["body"], note: "the denylist blocks html/htm/svg but not xht; accepted content is served as application/xhtml+xml, where well-formed embedded script executes",
+  body_content_type: "multipart/form-data")
 maze_get "/filevault/level2/" do |_|
   "<!doctype html><html><body><h1>Filtered file vault</h1>#{Filevault.form("/filevault/level2/")}<p>Blocked: html, htm, svg</p></body></html>"
 end
@@ -132,7 +134,8 @@ end
 
 # Level 3: initial filename validation is bypassed by the post-upload rename flow.
 Xssmaze.push("filevault-level3", "/filevault/level3/", "file-manager rename bypass stores raw filename in listing", "POST", ["file"],
-  vuln: "stored", delivery: ["body"], note: "initial upload strips angle brackets in the original filename, but the rename operation does not; the file manager listing renders the stored filename raw")
+  vuln: "stored", delivery: ["body"], note: "initial upload strips angle brackets in the original filename, but the rename operation does not; the file manager listing renders the stored filename raw",
+  body_content_type: "multipart/form-data")
 maze_get "/filevault/level3/" do |_|
   "<!doctype html><html><body><h1>File manager</h1>#{Filevault.form("/filevault/level3/")}<ul>#{Filevault.listing(fv3)}</ul></body></html>"
 end
@@ -175,7 +178,8 @@ end
 
 # Level 4: negative control. Same bytes, but forced download/plain text means no active document.
 Xssmaze.push("filevault-level4", "/filevault/level4/", "control: uploaded SVG served as plain-text attachment", "POST", ["file"],
-  vuln: "non-xss-control", delivery: ["body"], exploitable: false, note: "the same uploaded bytes are served as text/plain with Content-Disposition attachment, so browsers do not parse them as SVG/HTML; reporting no XSS is correct")
+  vuln: "non-xss-control", delivery: ["body"], exploitable: false, note: "the same uploaded bytes are served as text/plain with Content-Disposition attachment, so browsers do not parse them as SVG/HTML; reporting no XSS is correct",
+  body_content_type: "multipart/form-data")
 maze_get "/filevault/level4/" do |_|
   "<!doctype html><html><body><h1>Download-only vault</h1>#{Filevault.form("/filevault/level4/")}</body></html>"
 end

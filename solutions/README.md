@@ -4,7 +4,7 @@ Per-category exploit notes for every endpoint in the lab. The lab itself runs
 `./bin/xssmaze` (default `http://127.0.0.1:3000`); each entry below shows a
 working payload for one or more maze levels.
 
-**Total**: 175 categories · 1064 levels.
+**Total**: see live `/version` and `/stats`; this index is not the count authority.
 
 ## How to read an entry
 
@@ -84,6 +84,7 @@ working payload for one or more maze levels.
 | [dblenc](dblenc.md) | Server decodes (URL twice / HTML entities / base64 / URL once) before reflection. |
 | [decode](decode.md) | Server decodes the query (base64 / URL / double) before reflection. |
 | [dialog](dialog.md) | Reflections inside `<dialog>` element bodies, attributes, and JS sinks. |
+| [document_state_error](document_state_error.md) | XWiki-inspired duplicate-document state precondition: query input round-trips through a save POST and executes when the later duplicate-error render interpolates the stored reference raw. |
 | [dom](dom.md) | Client-side DOM sinks driven by URL, hash, query, name, referrer, postMessage. |
 | [domctx](domctx.md) | Server reflections that land in JS strings, JSON, eval, or div bodies (DOM contexts). |
 | [domsink](domsink.md) | DOM sinks the rest of the lab skips: createHTMLDocument/importNode, DOMParser/adoptNode, indirect eval, `Reflect.apply(eval)`, `map(eval)`, `Object.assign(location)`, `setAttributeNS`, `form.action` + `submit()`. |
@@ -167,6 +168,7 @@ working payload for one or more maze levels.
 | [popover](popover.md) | HTML popover API sinks (innerHTML/showPopover/attribute breakouts). |
 | [post](post.md) | Basic POST body reflection (form + JSON). |
 | [postmethod](postmethod.md) | POST method reflection variants (form, JSON, value attr, script string). |
+| [post_meta_refresh](post_meta_refresh.md) | POST-only reflection inside a meta-refresh `content` attribute; attribute breakout executes before the refresh navigation. |
 | [prototype](prototype.md) | JS prototype-pollution gadgets and CMS/framework-style raw reflections. |
 | [querymethod](querymethod.md) | HTTP QUERY (RFC 10008) body reflection: form, JSON, attribute, script string, and a GET-safe/QUERY-vulnerable method confusion. |
 | [racecon](racecon.md) | Reflections in special-tag contents (style, textarea, svg text, title). |
@@ -199,6 +201,7 @@ working payload for one or more maze levels.
 | [srcset](srcset.md) | Single-quote attribute injection in srcset / imagesrcset of img / source / link tags. |
 | [storage-event](storage-event.md) | Listener iframe registers a `storage` event handler; the parent localStorage.setItem triggers the listener which sinks `newValue` / `oldValue` into innerHTML or iframe srcdoc. |
 | [stored](stored.md) | Classic stored XSS endpoints: input persisted server-side, then reflected on subsequent renders. |
+| [stored_js_string](stored_js_string.md) | Moxa-inspired stored configuration value rendered into an inline JavaScript string assignment; backslash/quote escaping order decides exploitability. |
 | [storedpat](storedpat.md) | Realistic stored XSS shapes (comments, bios, reviews, chat, tickets, admin notes) reflected via POST then GET. |
 | [stream](stream.md) | Streaming sinks (EventSource / WebSocket / SharedWorker) where seed is dispatched to a message handler that hits innerHTML, srcdoc, or createContextualFragment. |
 | [svg](svg.md) | Reflection inside SVG event handlers, animate values, foreignObject scripts, use href, data: URIs. |
@@ -214,9 +217,11 @@ working payload for one or more maze levels.
 | [trustedtypes](trustedtypes.md) | Trusted Types misconfigurations (report-only, permissive default policy, partial sanitization). |
 | [unicode](unicode.md) | Unicode normalization / charset / null-byte / backslash quirks in filters. |
 | [url-param-ctx](url-param-ctx.md) | Reflection inside URL query parameter values placed in href/src/action attributes; break out of the attribute. |
+| [vega_expression](vega_expression.md) | Vega expression-injection chain using `event.view.eval` and RegExp object-capability adaptation; requires a bubbling mousemove trigger. |
 | [waf-bypass](waf-bypass.md) | Classic WAF bypass filters: keyword strip, event strip, quote escape, single-side angle strip, lowercase, equals strip. |
 | [waf-facade](waf-facade.md) | Branded WAF/CDN block-page facades (Cloudflare/AWS/ModSecurity/Akamai/F5/Incapsula) whose protection is cosmetic, mis-scoped, or blind to the real sink. |
 | [wafv2](wafv2.md) | Round-2 WAF-style filter bypasses (keyword strip, event-handler strip, function name strip, length cap, partial tag strip, mixed filters). |
+| [webpack_publicpath](webpack_publicpath.md) | GitLab-inspired webpack `publicPath` compromise with strict-dynamic trust propagation, harness postMessage trigger, and attacker-Host chunk loading. |
 | [websocket](websocket.md) | WebSocket-style message handlers that consume user input into innerHTML, JSON parse, eval, attribute setters, or stream-message bootstraps. |
 | [whitespace](whitespace.md) | Whitespace-normalizing filters; pick delimiters that survive. |
 | [worker](worker.md) | Web Worker relays: payload travels through the worker boundary and the page innerHTMLs the worker's response. |

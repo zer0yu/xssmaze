@@ -64,6 +64,9 @@ class Maze
   getter? exploitable : Bool
   # Free-form caveat: why it is a control, what interaction it needs, etc.
   getter note : String?
+  # Request-body media type used by machine catalogs when `delivery` includes
+  # "body". This is metadata only; endpoint behavior stays in the routes.
+  getter body_content_type : String?
 
   # Category, derived from the name prefix ("basic-level1" -> "basic").
   # Computed once: grouping, /map/json, /map/openapi and /stats each walk
@@ -76,7 +79,8 @@ class Maze
                  @sinks = [] of String,
                  @delivery = [] of String,
                  @exploitable = true,
-                 @note = nil)
+                 @note = nil,
+                 @body_content_type : String? = nil)
     dash = @name.index('-')
     @type = dash ? @name[0, dash] : @name
   end

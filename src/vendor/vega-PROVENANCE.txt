@@ -1,0 +1,22 @@
+Vega vendoring provenance for R03-C (formal repository implementation copies)
+
+Files used by the authorized XSSMaze vega_expression fixture implementation:
+- vega-5.31.0.js
+  SHA-256: fe426db6a1800c462574c58a31ee981881c82a7d89b70c66eab9aef6bfc0a1fd
+  Bytes: 1303936
+  Source artifact: vega@5.31.0 package build/vega.js as pinned in the frozen R03-B Deep Quality DQ4 reproduction workspace.
+- vega-5.32.0.js
+  SHA-256: 124b9ceec415264cee6b5cb81a3c8035cca9b30ab20c1d4a5ecf38516b9de43f
+  Bytes: 1304118
+  Source artifact: vega@5.32.0 package build/vega.js as pinned in the frozen R03-B Deep Quality DQ4 reproduction workspace.
+- vega-LICENSE.txt
+  SHA-256: 63727832aaf62004a2b249c933e327f3c90caf49e41a72f4bf436edf632cbda8
+  Bytes: 1533
+  License: BSD-3-Clause, copyright (c) 2015-2023 University of Washington Interactive Data Lab.
+
+Provenance copies were made byte-for-byte from:
+- r03-workspace/B-deep-quality-supplement/runs/DQ0-20261214T000000Z/data/dq4/reproduction/vega-vulnerable/node_modules/vega/build/vega.js
+- r03-workspace/B-deep-quality-supplement/runs/DQ0-20261214T000000Z/data/dq4/reproduction/vega-patched/node_modules/vega/build/vega.js
+- r03-workspace/B-deep-quality-supplement/runs/DQ0-20261214T000000Z/data/dq4/reproduction/vega-vulnerable/node_modules/vega/LICENSE
+
+No CDN or network fallback is authorized for the fixture.

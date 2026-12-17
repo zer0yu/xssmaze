@@ -27,7 +27,8 @@ end
 # Level 3: POST with Content-Type: application/json body {"query":"QUERY"} reflected raw
 # Bypass: <script>alert(1)</script>
 Xssmaze.push("postmethod-level3", "/postmethod/level3/", "POST JSON body query reflected raw", "POST", ["query"],
-  vuln: "reflected-html", delivery: ["body"], note: "the body has to be JSON with Content-Type: application/json, not a form encoding")
+  vuln: "reflected-html", delivery: ["body"], note: "the body has to be JSON with Content-Type: application/json, not a form encoding",
+  body_content_type: "application/json")
 maze_get "/postmethod/level3/" do |_|
   "<html><body><form id='f'><input type='text' name='query' value='a'><input type='submit' onclick='send();return false;'></form>
   <script>function send(){var x=new XMLHttpRequest();x.open('POST','/postmethod/level3/');x.setRequestHeader('Content-Type','application/json;charset=UTF-8');x.send(JSON.stringify({query:document.querySelector('input[name=query]').value}));}</script></body></html>"

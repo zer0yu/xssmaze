@@ -54,7 +54,8 @@ end
 # Bypass: <script>alert(1)</script>
 Xssmaze.push("querymethod-level2", "/querymethod/level2/", "QUERY JSON body param query reflected raw", "QUERY",
   vuln: "reflected-html", delivery: ["body"],
-  note: "HTTP QUERY with Content-Type: application/json; payload goes in {\"query\":\"...\"}")
+  note: "HTTP QUERY with Content-Type: application/json; payload goes in {\"query\":\"...\"}",
+  body_content_type: "application/json")
 maze_get "/querymethod/level2/" do |_|
   query_driver("/querymethod/level2/", "QUERY Method XSS Level 2", "query", true)
 end

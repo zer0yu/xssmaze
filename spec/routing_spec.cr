@@ -658,6 +658,30 @@ describe "HTTP QUERY mazes" do
     end
     item["x-additional-operations"]["QUERY"]["summary"].should eq("querymethod-level1")
   end
+
+  it "emits body-delivered inputs as OpenAPI requestBody instead of query parameters" do
+    get "/map/openapi"
+    doc = JSON.parse(response.body)
+
+    form_op = doc["paths"]["/stored_js_string/level1/"]["post"]
+    form_op["parameters"].as_a.should be_empty
+    form_props = form_op["requestBody"]["content"]["application/x-www-form-urlencoded"]["schema"]["properties"]
+    form_props["switch_description"]["type"].should eq "string"
+
+    json_op = doc["paths"]["/postmethod/level3/"]["post"]
+    json_op["parameters"].as_a.should be_empty
+    json_props = json_op["requestBody"]["content"]["application/json"]["schema"]["properties"]
+    json_props["query"]["type"].should eq "string"
+
+    query_op = doc["paths"]["/querymethod/level2/"]["x-additional-operations"]["QUERY"]
+    query_props = query_op["requestBody"]["content"]["application/json"]["schema"]["properties"]
+    query_props["query"]["type"].should eq "string"
+
+    upload_op = doc["paths"]["/filevault/level1/"]["post"]
+    upload_props = upload_op["requestBody"]["content"]["multipart/form-data"]["schema"]["properties"]
+    upload_props["file"]["type"].should eq "string"
+    upload_props["file"]["format"].should eq "binary"
+  end
 end
 
 # Kemal >= 1.13 validates the WebSocket Origin against the request Host by

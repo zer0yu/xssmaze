@@ -39,10 +39,11 @@ module Xssmaze
                 sinks : Array(String) = [] of String,
                 delivery : Array(String) = [] of String,
                 exploitable : Bool = true,
-                note : String? = nil)
+                note : String? = nil,
+                body_content_type : String? = nil)
     raise "maze list is frozen" if @@frozen
     @@mazes << Maze.new(name, url, desc, method, params,
-      vuln, sources, sinks, delivery, exploitable, note)
+      vuln, sources, sinks, delivery, exploitable, note, body_content_type)
   end
 
   def self.get : Array(Maze)

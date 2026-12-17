@@ -263,7 +263,24 @@ module Xssmaze::Catalog
       # Strip query string from URL when keying paths.
       path = maze.url.split("?", 2).first
       method = maze.method.downcase
-      params_arr = maze.params.map do |param|
+      # `delivery` is endpoint-level metadata and does not distinguish mixed
+      # per-parameter channels. The only safe generic inference is the common
+      # body-capable operation whose sole advertised input channel is the body:
+      # those parameters belong in OpenAPI `requestBody`, not `in: query`.
+      # Multi-step GET entrypoints (for example document_state_error and
+      # modern-bypass previews) keep their actual GET inputs as query params;
+      # their separate save/seed POST round-trips are documented in notes and
+      # solution entries rather than misrepresented on the GET operation.
+      body_operation = %w[post put patch delete query].includes?(method) &&
+                       maze.delivery.includes?("body")
+      params_arr = [] of JSON::Any
+      body_properties = {} of String => String
+      maze.params.each do |param|
+        if body_operation
+          schema = param == "file" ? %({"type":"string","format":"binary"}) : %({"type":"string"})
+          body_properties[param] = schema
+          next
+        end
         loc = case param
               when ":path" then "path"
               when "Cookie", "Referer", "User-Agent", "Authorization"
@@ -271,8 +288,8 @@ module Xssmaze::Catalog
               else
                 "query"
               end
-        JSON.parse({name: param, in: loc, required: false,
-                    description: "maze input", schema: {type: "string"}}.to_json)
+        params_arr << JSON.parse({name: param, in: loc, required: false,
+                                  description: "maze input", schema: {type: "string"}}.to_json)
       end
       op = {
         "summary"     => JSON.parse(maze.name.to_json),
@@ -281,6 +298,12 @@ module Xssmaze::Catalog
         "parameters"  => JSON.parse(params_arr.to_json),
         "responses"   => JSON.parse({"200" => {description: "ok"}}.to_json),
       }
+      unless body_properties.empty?
+        properties_json = body_properties.map { |name, schema| "#{name.to_json}: #{schema}" }.join(",")
+        content_type = maze.body_content_type || "application/x-www-form-urlencoded"
+        request_body_json = %({"required":false,"content":{#{content_type.to_json}:{"schema":{"type":"object","properties":{#{properties_json}}}}}})
+        op["requestBody"] = JSON.parse(request_body_json)
+      end
       paths[path] ||= Hash(String, Hash(String, JSON::Any)).new
       if OPENAPI_METHODS.includes?(method)
         paths[path][method] = op
@@ -321,6 +344,10 @@ module Xssmaze::Catalog
     reach_count = Hash(String, Int32).new(0)
     sources_count = Hash(String, Int32).new(0)
     sinks_count = Hash(String, Int32).new(0)
+    category_endpoint_count = Hash(String, Int32).new(0)
+    groups.each do |category, entries|
+      category_endpoint_count[category] = entries.size
+    end
     mazes.each do |maze|
       methods_count[maze.method] += 1
       maze.params.each { |param| params_count[param] += 1 }
@@ -330,16 +357,17 @@ module Xssmaze::Catalog
       maze.sinks.each { |sink| sinks_count[sink] += 1 }
     end
     {
-      total:       mazes.size,
-      categories:  groups.size,
-      methods:     methods_count,
-      params:      params_count.to_a.sort_by! { |(_, v)| -v }.to_h,
-      classes:     classes_count.to_a.sort_by! { |(_, v)| -v }.to_h,
-      reach:       reach_count,
-      exploitable: mazes.count(&.exploitable?),
-      controls:    mazes.count { |maze| !maze.exploitable? },
-      sources:     sources_count.to_a.sort_by! { |(_, v)| -v }.to_h,
-      sinks:       sinks_count.to_a.sort_by! { |(_, v)| -v }.to_h,
+      total:                   mazes.size,
+      categories:              groups.size,
+      category_endpoint_count: category_endpoint_count,
+      methods:                 methods_count,
+      params:                  params_count.to_a.sort_by! { |(_, v)| -v }.to_h,
+      classes:                 classes_count.to_a.sort_by! { |(_, v)| -v }.to_h,
+      reach:                   reach_count,
+      exploitable:             mazes.count(&.exploitable?),
+      controls:                mazes.count { |maze| !maze.exploitable? },
+      sources:                 sources_count.to_a.sort_by! { |(_, v)| -v }.to_h,
+      sinks:                   sinks_count.to_a.sort_by! { |(_, v)| -v }.to_h,
     }.to_json
   end
 

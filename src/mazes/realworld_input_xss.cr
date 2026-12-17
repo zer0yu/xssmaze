@@ -11,7 +11,8 @@ end
 # Level 2: POST JSON body reflection
 # Accepts JSON body with {"name": "value"} and reflects without escaping
 Xssmaze.push("realworld_input-level2", "/realworld-input/level2/", "POST JSON body reflection (name field)",
-  vuln: "reflected-html", method: "POST", params: ["name"], delivery: ["body"], note: "reflects the name field from a JSON POST body")
+  vuln: "reflected-html", method: "POST", params: ["name"], delivery: ["body"], note: "reflects the name field from a JSON POST body",
+  body_content_type: "application/json")
 maze_get "/realworld-input/level2/" do |_|
   "<html><body><h2>API Endpoint</h2><p>POST JSON with {\"name\": \"value\"}</p></body></html>"
 end
@@ -24,7 +25,8 @@ end
 # Level 3: POST multipart form reflection
 # Reflects a form field from multipart/form-data upload
 Xssmaze.push("realworld_input-level3", "/realworld-input/level3/", "POST multipart form field reflection",
-  vuln: "reflected-html", method: "POST", params: ["username"], delivery: ["body"], note: "reflects the username field from a multipart POST body")
+  vuln: "reflected-html", method: "POST", params: ["username"], delivery: ["body"], note: "reflects the username field from a multipart POST body",
+  body_content_type: "multipart/form-data")
 maze_get "/realworld-input/level3/" do |_|
   "<html><body><form action='/realworld-input/level3/' method='post' enctype='multipart/form-data'><input type='text' name='username' value='test'><input type='file' name='avatar'><input type='submit' value='Upload'></form></body></html>"
 end

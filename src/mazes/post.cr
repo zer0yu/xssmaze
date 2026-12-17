@@ -9,7 +9,8 @@ maze_post "/post/level1/" do |env|
 end
 
 Xssmaze.push("post-level2", "/post/level2/", "POST-Json => {\"query\":\"a\"}", "POST",
-  vuln: "reflected-html", delivery: ["body"], note: "reflects the query field from the JSON POST body")
+  vuln: "reflected-html", delivery: ["body"], note: "reflects the query field from the JSON POST body",
+  body_content_type: "application/json")
 maze_get "/post/level2/" do |_|
   "<button onclick=send()>run</button>
        <script>
